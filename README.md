@@ -18,6 +18,14 @@
 
 [![Mapa dos vencedores por município, 2º turno de 2026](election-intelligence/docs/prints/02_mapa.png)](https://eleicoes-presidenciais-br.vercel.app/mapa)
 
+## In English
+
+Brazilian presidential elections (2014–2026), municipality by municipality. Raw TSE files (340,702 rows: candidate × electoral zone × round, 8 rounds) are joined to IBGE population, literacy and GDP data for all 5,571 municipalities.
+
+- **Pipeline:** Python collection → star schema (pandas, Power Query) → relational database (SQL) → Power BI (55 DAX measures) → weighted regression → standalone interactive site with a map of every municipality (JavaScript).
+- **Findings:** 2026 flipped in the runoff (Flavio Bolsonaro led round 1 with 47.03%; Lula won round 2 with 51.79%), and 212 municipalities changed winner between rounds. Doubling municipal GDP per capita goes with 8.8 fewer points for Lula on its own, but only 1.7 once literacy and region are controlled for, which is not distinguishable from zero (95% CI −4.0 to +0.6, errors clustered by state); R² rises from 0.33 to 0.65.
+- **Quality:** totals match the TSE in all 8 rounds; 340 of 340 site indicators match Power BI; pipeline, engine and UI tests run on GitHub Actions.
+
 ## Em 30 segundos
 
 | | |
